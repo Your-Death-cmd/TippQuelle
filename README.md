@@ -1,29 +1,31 @@
-# TippQuelle 2.3 - Multiplayer Deluxe + Bots
+# TippQuelle 2.4: Ranglisten-Bots
 
 ## Einmal auf GitHub hochladen
-1. ZIP herunterladen und **entpacken**.
-2. Im GitHub-Repository `TippQuelle` auf **Add file > Upload files** klicken.
-3. Die **6 Dateien gleichzeitig** auswählen und hochladen: `index.html`, `style.css`, `app.js`, `server.js`, `package.json`, `README.md`.
-4. **Commit changes** klicken. Es ist **kein `public`-Ordner** nötig.
-5. Render erstellt bei aktiviertem Auto-Deploy eine neue Version. Sonst **Manual Deploy > Deploy latest commit**.
-6. Build Command: `npm install`; Start Command: `npm start`; Root Directory leer.
-7. `DATABASE_URL` bleibt als geheime Umgebungsvariable in Render gespeichert. Nicht im GitHub-Repository veröffentlichen.
-8. Prüfen: `https://tippquelle.onrender.com/api/health` sollte `"version":"2.3"` und `"storage":"postgres"` zeigen.
+1. ZIP herunterladen und entpacken.
+2. GitHub-Repository `TippQuelle` öffnen: **Add file > Upload files**.
+3. Die sechs Dateien `index.html`, `style.css`, `app.js`, `server.js`, `package.json`, `README.md` zusammen hochladen.
+4. **Commit changes**. Vorhandene Dateien mit denselben Namen werden ersetzt. Kein `public`-Ordner nötig.
+5. Auf Render das neue Deployment abwarten. Falls Auto-Deploy ausgeschaltet ist: **Manual Deploy > Deploy latest commit**.
+6. `DATABASE_URL` in Render bleibt unverändert und geheim. Build Command `npm install`, Start Command `npm start`.
+7. Auf `https://tippquelle.onrender.com/api/health` prüfen, ob `version` `2.4` und `storage` `postgres` sind.
 
-## Neu in 2.3
-- **Bot-Duelle mit 6 Stufen:** Anfänger (18-30 WPM), Leicht (30-45), Mittel (45-65), Schwer (65-90), Profi (90-120), Legendär (120-155). Der Bot tippt automatisch und hat leichte zufällige Pausen. Werte sind Spielsimulation, keine echte KI.
-- **1v1 Live-Rennen** mit gemeinsamem Text, Countdown, Live-Fortschritt und Lobby-Chat.
-- **Ränge:** Bronze, Silber, Gold, Platin, Diamant, Champion. Rangpunkte steigen/sinken in Ranglistenduellen.
-- **Schnellspiel** sucht einen anderen wartenden Spieler. Noch **keine** automatische Sortierung nach Spielstärke.
-- **Freunde herausfordern** erstellt einen privaten Raumcode, den du deinem Freund schicken kannst.
-- **Duell-Historie** mit Gegner, WPM und Ergebnis.
-- Bestehende Features: 200 Übungen, XP, Münzen, Shop, fünf Farbdesigns, Profile, Freundesliste und Leaderboard.
+## Neu
+Im Menü **Duelle & Bots** gibt es jetzt zwei getrennte Bot-Modi:
+- **Ranglisten-Bot**: Sieg +25 Rating, Niederlage -18 Rating. Die Rating-Änderung wird im bestehenden Neon-Profil gespeichert. Auch XP, Münzen und Duell-Historie werden gespeichert.
+- **Trainings-Bot**: keine Ratingänderung. Andere Spielbelohnungen bleiben wie zuvor.
 
-## Speicherung
-Die bestehende PostgreSQL-Tabelle `tippquelle_users` wird weiterverwendet. **Deine bisherigen Neon-Konten, Lektionen, Münzen und Designs bleiben erhalten**, sofern `DATABASE_URL` weiterhin auf dieselbe Datenbank zeigt. Neue Felder (`duels`) sind optional und werden beim ersten Duell ergänzt. Laufende Duelle und Sitzungen werden bei Render-Neustarts beendet.
+Beide Modi haben sechs einstellbare Stufen:
+- Anfänger: 18–30 WPM
+- Leicht: 30–45 WPM
+- Mittel: 45–65 WPM
+- Schwer: 65–90 WPM
+- Profi: 90–120 WPM
+- Legendär: 120–155 WPM
 
-## Einschränkungen
-Diese Version ist ein Hobby-Prototyp, keine vollständig gehärtete öffentliche Plattform. Noch **keine Turnierbäume für 8/16 Spieler**, keine Zuschaueransicht und kein Skill-basiertes Matchmaking. Für faire öffentliche Ranglisten fehlen noch Manipulationsschutz, Rate-Limits und Missbrauchsschutz. Der Bot ist eine simulierte Schreibgeschwindigkeit. Bot-Duelle verändern keine Rangpunkte, aber Siege und Belohnungen.
+Die Bots simulieren Tippgeschwindigkeit und kleine Pausen. Die Ranglisten-Bots sind **keine menschlichen Gegner** und werden **nicht als eigene Benutzer** in der Rangliste angezeigt.
 
-## Lokal
-Node.js 18+ installieren, dann `npm install` und `npm start`; Browser: `http://localhost:3000`. Ohne `DATABASE_URL` nutzt der Server eine lokale Testdatei, nicht dauerhaft auf Render.
+## Erhalten
+200 Lektionen, Neon-Profile und Fortschritte, XP, Münzen, gekaufte Designs, Freundesliste, private Duelle, Online-Matchmaking, Rangliste und Duell-Historie. Die Tabelle `tippquelle_users` und das bestehende JSONB-Profilformat bleiben unverändert.
+
+## Grenzen
+Die ZIP ist ein Hobby-Prototyp. Ranglistenspiele gegen Bots sind nicht gleichwertig mit kompetitiven PvP-Rängen. Es fehlen noch Anti-Cheat, umfassende Rate-Limits, dauerhafte Sessions und robuste Parallelitätskontrolle. Live-Duelle und Sessions gehen bei Server-Neustart verloren. Ein Test gegen deine echte Neon-Datenbank ist hier nicht möglich.
