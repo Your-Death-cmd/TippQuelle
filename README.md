@@ -20,3 +20,6 @@ Node.js 18+ installieren. Terminal: `npm start`. Browser: `http://localhost:3000
 Diese Version ist für einen **einfachen Upload ohne Unterordner** optimiert. Konten werden in `users.json` gespeichert. **Render Free verliert diese Datei bei Neustarts oder Redeploys.** Eine dauerhafte Datenbank ist hier noch nicht eingebaut. Nicht als sichere öffentliche Plattform verwenden: Es fehlen u.a. Passwort-Reset, umfassende Rate-Limits und Schutz gegen manipulierte Ergebnisse.
 
 Die ZIP selbst nicht auf GitHub hochladen. **Zuerst entpacken, dann alle Dateien gemeinsam hochladen.** GitHub entpackt hochgeladene ZIPs nicht automatisch.
+
+## Neu: Fünf echte Design-Themes
+Im Shop kannst du **Ozean**, **Smaragd**, **Gold**, **Neon** und **Champion** kaufen und aktivieren. Alle fünf ändern sichtbar die gesamte Seite: Hintergrund, Menü, Karten, Buttons und virtuelle Tastatur. Ozean hat eine animierte Welle, Neon animierte Farben. Die Vorschau im Shop zeigt jedes Design. Bereits gekaufte Designs kosten beim Wechsel keine Münzen mehr. Standard **Violett** ist kostenlos. Das gewählte Design wird im Benutzerprofil gespeichert, solange die Serverdaten existieren.
