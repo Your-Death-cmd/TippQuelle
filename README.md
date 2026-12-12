@@ -34,3 +34,12 @@ Die ZIP ist ein Hobby-Prototyp. Ranglistenspiele gegen Bots sind nicht gleichwer
 - Im Duell erscheint der Tippbereich direkt über den Spieler-Fortschrittskarten. Sobald der Countdown vorbei ist, wird das Eingabefeld automatisch fokussiert, ohne die Seite nach unten zu scrollen. Falls der Fokus verloren geht, werden Buchstaben direkt ins Duellfeld übernommen, solange du nicht gerade im Chat oder einem anderen Eingabefeld schreibst.
 - In der Rangliste sind alle sechs Rating-Bereiche als übersichtliche Karten sichtbar: Bronze 0–1099, Silber 1100–1249, Gold 1250–1449, Platin 1450–1699, Diamant 1700–1999, Champion ab 2000.
 - Die bestehende Neon-Datenbank und die Bot-Ranglistenmodi bleiben erhalten.
+
+## TippQuelle 2.6: Animierter Rangwechsel
+- Nach einem **Ranglistenduell** mit tatsächlicher Ranggrenzen-Überschreitung erscheint eine bildschirmfüllende Animation (auch bei Ranglisten-Bots).
+- Beispiel: Silber → Gold. Erst das alte, dann das neue Abzeichen, Lichtpartikel und Rating-Veränderung.
+- Ein Rangabstieg bekommt eine dezente eigene Anzeige.
+- Bei einem Aufstieg ertönt ein kurzer synthetisierter Jingle, soweit der Browser Audio erlaubt.
+- Die Animation schließt sich automatisch nach rund sechs Sekunden oder per **Weiter / Überspringen**.
+- Die Rangänderung kommt aus der Serverberechnung und wird in Neon gespeichert; kein Rangwechsel bedeutet keine Animation.
+- Das Update behält den bestehenden Datenbankaufbau und alle vorhandenen Konten bei. Kein neuer Ordner nötig.
