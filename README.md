@@ -1,65 +1,22 @@
-# TippQuelle 2.0 - 10-Finger-Arena
+# TippQuelle 2.0 – EINMAL hochladen
 
-## Enthalten
-- Modernes, responsives Dashboard und virtuelle Tastatur
-- **200 Übungen** in 20 Themen mit je 10 Stufen (teilweise automatisch generierte Texte)
-- Passwort-Registrierung und Login (scrypt-Hash mit Salt), Passwortwechsel und Logout
-- XP, Level, Münzen, persönliche Trainingsstatistiken und acht Erfolge
-- Live-1v1 mit privatem Raumcode, gemeinsamem Text, Countdown, Fortschrittsanzeige und Lobby-Chat
-- Schnellspiel-Warteschlange für zwei Spieler, einfache Rangpunkte und globales Leaderboard
-- Freundschaftsanfragen und Freundesliste
-- Shop für fünf virtuelle Profil-Designs ohne Echtgeld
-- Optionale **dauerhafte PostgreSQL-Datenbank** über `DATABASE_URL`
+Diese Version hat **keinen `public`-Ordner**. `server.js` sucht `index.html`, `style.css` und `app.js` direkt im Hauptverzeichnis.
 
-## Lokal starten
-1. ZIP entpacken und den enthaltenen Ordnerinhalt in VS Code öffnen.
-2. Node.js 20+ installieren.
-3. Terminal: `npm install` (benötigt für PostgreSQL die Abhängigkeit `pg`).
-4. Terminal: `npm start`.
-5. Browser: `http://localhost:3000`.
-6. Zwei verschiedene Benutzerkonten in zwei Browsern erstellen, ein Duell öffnen, Raumcode teilen.
+## Einmal auf GitHub hochladen
+1. ZIP auf deinem PC entpacken.
+2. Im Repository `TippQuelle` auf **Add file > Upload files** klicken.
+3. Die sechs entpackten Dateien **zusammen markieren** und hochladen: `index.html`, `style.css`, `app.js`, `server.js`, `package.json`, `README.md`.
+4. **Commit changes** klicken. Vorhandene Dateien mit gleichem Namen werden dabei ersetzt.
+5. Render startet bei aktiviertem Auto-Deploy nach dem Commit automatisch neu. Sonst **Manual Deploy > Deploy latest commit**.
+6. Öffne deine Render-Adresse, nicht GitHub Pages.
 
-## Auf Render veröffentlichen
-1. **Alle Dateien und den Ordner `public`** in das GitHub-Repository hochladen. Achte darauf, dass `server.js`, `store.js` und `package.json` im Repository-Hauptordner liegen.
-2. Render Web Service mit dem Repository verbinden (oder bestehenden Dienst aktualisieren).
-3. **Build Command:** `npm install`.
-4. **Start Command:** `npm start`.
-5. **Plan:** Free (wenn verfügbar).
-6. Die **Render-Adresse** verwenden, nicht die GitHub-Pages-Adresse. GitHub Pages kann die API nicht ausführen.
+## Lokal
+Node.js 18+ installieren. Terminal: `npm start`. Browser: `http://localhost:3000`.
 
-## Dauerhafte Konten mit PostgreSQL (wichtig!)
-Ohne `DATABASE_URL` wird `local-data.json` genutzt. Das ist nur zum lokalen Testen gedacht. Render Free verliert diese Datei bei Neustarts und Redeploys.
+## Funktionen
+200 Übungen (automatisch generiert), Registrierung mit Passwort, 1v1-Duelle, Schnellspiel, Lobby-Chat, XP, Münzen, Shop, Freunde, Rangliste, Statistiken.
 
-Für dauerhafte Konten:
-1. PostgreSQL-Datenbank anlegen, z. B. bei Neon.
-2. In Neon über **Connect** den vollständigen Connection String kopieren.
-3. Render > Web Service > Environment > Add Environment Variable:
-   - Key: `DATABASE_URL`
-   - Value: der **geheime** PostgreSQL-Connection-String
-4. Speichern und neu deployen. Der Server legt `tq_users` automatisch an.
-5. Niemals die Verbindungsdaten in GitHub oder JavaScript-Dateien schreiben.
+## Grenzen
+Diese Version ist für einen **einfachen Upload ohne Unterordner** optimiert. Konten werden in `users.json` gespeichert. **Render Free verliert diese Datei bei Neustarts oder Redeploys.** Eine dauerhafte Datenbank ist hier noch nicht eingebaut. Nicht als sichere öffentliche Plattform verwenden: Es fehlen u.a. Passwort-Reset, umfassende Rate-Limits und Schutz gegen manipulierte Ergebnisse.
 
-Neon: https://neon.com/docs/get-started/connect-neon
-Render: https://render.com/docs/free
-
-## Grenzen / Sicherheit
-Dies ist ein **Hobby-Prototyp**, keine vollständig gehärtete öffentliche Gaming-Plattform:
-- Sitzungen, Räume, Chat und Matchmaking liegen im RAM. Nach Neustart muss man sich erneut anmelden; laufende Duelle gehen verloren.
-- Rangpunkte sind ein **einfaches** Wertungssystem, kein ausgereiftes Skill-Matchmaking. Es gibt noch keine Turnierbäume oder Zuschaueransicht.
-- Shop-Designs werden im Profil gespeichert; aufwendige Skins/Animationen sind noch nicht umgesetzt.
-- Für öffentliche Accounts fehlen Passwort-Reset per E-Mail, Verifizierung, umfassende Rate-Limits und Missbrauchsschutz.
-- Trainingswerte werden vom Client gemeldet und sind **nicht manipulationssicher**. Ebenso können Duellfortschritte technisch automatisiert eingereicht werden.
-- Keine vorhandenen Accounts aus früheren TippQuelle-Versionen werden automatisch importiert.
-- Passwörter müssen mindestens 10 Zeichen haben. Verwende keine echten Passwörter anderer Dienste.
-
-## Dateistruktur
-```
-public/index.html
-public/style.css
-public/app.js
-server.js
-store.js
-package.json
-README.md
-.gitignore
-```
+Die ZIP selbst nicht auf GitHub hochladen. **Zuerst entpacken, dann alle Dateien gemeinsam hochladen.** GitHub entpackt hochgeladene ZIPs nicht automatisch.

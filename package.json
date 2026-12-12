@@ -1,1 +1,1 @@
-{"name":"tippquelle-2","version":"2.0.0","private":true,"scripts":{"start":"node server.js","test":"node --test"},"engines":{"node":">=20"},"dependencies":{"pg":"^8.13.0"}}
+{"name":"tippquelle-2-flat","version":"2.1.0","private":true,"scripts":{"start":"node server.js"},"engines":{"node":">=18"}}
