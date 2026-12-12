@@ -43,3 +43,10 @@ Die ZIP ist ein Hobby-Prototyp. Ranglistenspiele gegen Bots sind nicht gleichwer
 - Die Animation schließt sich automatisch nach rund sechs Sekunden oder per **Weiter / Überspringen**.
 - Die Rangänderung kommt aus der Serverberechnung und wird in Neon gespeichert; kein Rangwechsel bedeutet keine Animation.
 - Das Update behält den bestehenden Datenbankaufbau und alle vorhandenen Konten bei. Kein neuer Ordner nötig.
+
+## Neu in TippQuelle 2.7: Ranglisten-Zentrale
+1. Ganz oben das Leaderboard mit Top-100-Spielern, Suchfeld und Markierung des eigenen Accounts.
+2. Danach dein persönlicher Fortschrittsbalken zum nächsten Rang, inklusive benötigter Ratingpunkte und Prozentwert.
+3. Anschließend alle sechs Ranggrenzen als Karten, der eigene Rang ist markiert.
+4. Zusätzliche Karten: Rating-Regeln, persönliche Rekorde und Tipp-Tipps sowie direkte Buttons zu Duellen und Lektionen.
+5. Bestehende Rangaufstiegsanimation, Bot-Ranglistenmodus, XP, Shop und Neon-Speicherung bleiben erhalten.
