@@ -1,52 +1,27 @@
-# TippQuelle 2.4: Ranglisten-Bots
+# TippQuelle 2.8 - Ränge + 130-WPM-Automatik
 
-## Einmal auf GitHub hochladen
+## Einmaliger GitHub-Upload
 1. ZIP herunterladen und entpacken.
-2. GitHub-Repository `TippQuelle` öffnen: **Add file > Upload files**.
-3. Die sechs Dateien `index.html`, `style.css`, `app.js`, `server.js`, `package.json`, `README.md` zusammen hochladen.
-4. **Commit changes**. Vorhandene Dateien mit denselben Namen werden ersetzt. Kein `public`-Ordner nötig.
-5. Auf Render das neue Deployment abwarten. Falls Auto-Deploy ausgeschaltet ist: **Manual Deploy > Deploy latest commit**.
-6. `DATABASE_URL` in Render bleibt unverändert und geheim. Build Command `npm install`, Start Command `npm start`.
-7. Auf `https://tippquelle.onrender.com/api/health` prüfen, ob `version` `2.4` und `storage` `postgres` sind.
+2. GitHub-Repository `TippQuelle` öffnen und **Add file > Upload files** wählen.
+3. Alle sechs Dateien (`index.html`, `style.css`, `app.js`, `server.js`, `package.json`, `README.md`) gleichzeitig hochladen und **Commit changes** klicken.
+4. Auf Render das automatische Deployment abwarten oder **Manual Deploy > Deploy latest commit**.
+5. Render-Einstellungen: Build `npm install`, Start `npm start`, Root Directory leer.
+6. `DATABASE_URL` muss in Render unverändert auf deine bestehende Neon-Datenbank zeigen. **Niemals veröffentlichen!**
+7. Auf `/api/health` prüfen: `"version":"2.8"` und `"storage":"postgres"`.
 
-## Neu
-Im Menü **Duelle & Bots** gibt es jetzt zwei getrennte Bot-Modi:
-- **Ranglisten-Bot**: Sieg +25 Rating, Niederlage -18 Rating. Die Rating-Änderung wird im bestehenden Neon-Profil gespeichert. Auch XP, Münzen und Duell-Historie werden gespeichert.
-- **Trainings-Bot**: keine Ratingänderung. Andere Spielbelohnungen bleiben wie zuvor.
+## Neue Ränge
+Bronze 0–1099, Silber 1100–1249, Gold 1250–1449, Platin 1450–1699, Diamant 1700–1999, Onyx 2000–2249, Nemesis 2250–2499, Legende 2500–2999, Champion ab 3000. Die Rangliste zeigt das Leaderboard zuerst, dann Fortschritt und alle Grenzen.
 
-Beide Modi haben sechs einstellbare Stufen:
-- Anfänger: 18–30 WPM
-- Leicht: 30–45 WPM
-- Mittel: 45–65 WPM
-- Schwer: 65–90 WPM
-- Profi: 90–120 WPM
-- Legendär: 120–155 WPM
+## 130-WPM-Automatik
+- Nur für den angemeldeten Benutzernamen `shadowslayerx` ist der Schalter im Duell sichtbar.
+- Die Aktivierung wird **serverseitig** geprüft und der Fortschritt mit simulierten 130 WPM serverseitig berechnet.
+- Der Gegner sieht einen Hinweis `Automatik`.
+- Automatik funktioniert gegen Bots und Menschen, privat und in Ranglistenduellen.
+- **Gegen Ranglisten-Bots gibt es +25 / -18 Rating**. Gegen Menschen mit aktivierter Automatik werden **keine regulären Ratingpunkte** vergeben, auch nicht für den menschlichen Gegner. Eine separate Automatik-Rangliste existiert nicht.
+- Bot-Schwierigkeiten: Anfänger, Leicht, Mittel, Schwer, Profi, Legendär.
 
-Die Bots simulieren Tippgeschwindigkeit und kleine Pausen. Die Ranglisten-Bots sind **keine menschlichen Gegner** und werden **nicht als eigene Benutzer** in der Rangliste angezeigt.
-
-## Erhalten
-200 Lektionen, Neon-Profile und Fortschritte, XP, Münzen, gekaufte Designs, Freundesliste, private Duelle, Online-Matchmaking, Rangliste und Duell-Historie. Die Tabelle `tippquelle_users` und das bestehende JSONB-Profilformat bleiben unverändert.
+## Weitere Funktionen
+200 Lektionen, XP, Münzen, Shop mit fünf Designs, Freunde, Live-Duelle, Rangaufstiegsanzeige, Duellhistorie. Dieselbe PostgreSQL-Tabelle `tippquelle_users` wie bisher wird genutzt. Vorhandene Profile bleiben erhalten, solange `DATABASE_URL` unverändert bleibt. Bei Render-Neustarts werden laufende Duelle und Sitzungen beendet.
 
 ## Grenzen
-Die ZIP ist ein Hobby-Prototyp. Ranglistenspiele gegen Bots sind nicht gleichwertig mit kompetitiven PvP-Rängen. Es fehlen noch Anti-Cheat, umfassende Rate-Limits, dauerhafte Sessions und robuste Parallelitätskontrolle. Live-Duelle und Sessions gehen bei Server-Neustart verloren. Ein Test gegen deine echte Neon-Datenbank ist hier nicht möglich.
-
-## TippQuelle 2.5: Direkt lostippen und Rangstufen
-- Im Duell erscheint der Tippbereich direkt über den Spieler-Fortschrittskarten. Sobald der Countdown vorbei ist, wird das Eingabefeld automatisch fokussiert, ohne die Seite nach unten zu scrollen. Falls der Fokus verloren geht, werden Buchstaben direkt ins Duellfeld übernommen, solange du nicht gerade im Chat oder einem anderen Eingabefeld schreibst.
-- In der Rangliste sind alle sechs Rating-Bereiche als übersichtliche Karten sichtbar: Bronze 0–1099, Silber 1100–1249, Gold 1250–1449, Platin 1450–1699, Diamant 1700–1999, Champion ab 2000.
-- Die bestehende Neon-Datenbank und die Bot-Ranglistenmodi bleiben erhalten.
-
-## TippQuelle 2.6: Animierter Rangwechsel
-- Nach einem **Ranglistenduell** mit tatsächlicher Ranggrenzen-Überschreitung erscheint eine bildschirmfüllende Animation (auch bei Ranglisten-Bots).
-- Beispiel: Silber → Gold. Erst das alte, dann das neue Abzeichen, Lichtpartikel und Rating-Veränderung.
-- Ein Rangabstieg bekommt eine dezente eigene Anzeige.
-- Bei einem Aufstieg ertönt ein kurzer synthetisierter Jingle, soweit der Browser Audio erlaubt.
-- Die Animation schließt sich automatisch nach rund sechs Sekunden oder per **Weiter / Überspringen**.
-- Die Rangänderung kommt aus der Serverberechnung und wird in Neon gespeichert; kein Rangwechsel bedeutet keine Animation.
-- Das Update behält den bestehenden Datenbankaufbau und alle vorhandenen Konten bei. Kein neuer Ordner nötig.
-
-## Neu in TippQuelle 2.7: Ranglisten-Zentrale
-1. Ganz oben das Leaderboard mit Top-100-Spielern, Suchfeld und Markierung des eigenen Accounts.
-2. Danach dein persönlicher Fortschrittsbalken zum nächsten Rang, inklusive benötigter Ratingpunkte und Prozentwert.
-3. Anschließend alle sechs Ranggrenzen als Karten, der eigene Rang ist markiert.
-4. Zusätzliche Karten: Rating-Regeln, persönliche Rekorde und Tipp-Tipps sowie direkte Buttons zu Duellen und Lektionen.
-5. Bestehende Rangaufstiegsanimation, Bot-Ranglistenmodus, XP, Shop und Neon-Speicherung bleiben erhalten.
+Dies ist ein Hobby-Prototyp, keine gehärtete öffentliche Wettkampfplattform. Es fehlen unter anderem Anti-Cheat-Schutz für manuelles Tippen, Rate-Limits, Passwort-Reset und dauerhaft gespeicherte Sitzungen. Die Verbindung zu deiner echten Neon-Datenbank muss nach dem Deployment getestet werden.
