@@ -1,4 +1,4 @@
-# TippQuelle 2.8 - Ränge + 130-WPM-Automatik
+# TippQuelle 2.8 - Ränge + 145–155-WPM-Automatik
 
 ## Einmaliger GitHub-Upload
 1. ZIP herunterladen und entpacken.
@@ -12,9 +12,9 @@
 ## Neue Ränge
 Bronze 0–1099, Silber 1100–1249, Gold 1250–1449, Platin 1450–1699, Diamant 1700–1999, Onyx 2000–2249, Nemesis 2250–2499, Legende 2500–2999, Champion ab 3000. Die Rangliste zeigt das Leaderboard zuerst, dann Fortschritt und alle Grenzen.
 
-## 130-WPM-Automatik
+## 145–155-WPM-Automatik
 - Nur für den angemeldeten Benutzernamen `shadowslayerx` ist der Schalter im Duell sichtbar.
-- Die Aktivierung wird **serverseitig** geprüft und der Fortschritt mit simulierten 130 WPM serverseitig berechnet.
+- Die Aktivierung wird **serverseitig** geprüft und der Fortschritt mit simulierten 145 bis 155 WPM (zufällig) serverseitig berechnet.
 - Der Gegner sieht einen Hinweis `Automatik`.
 - Automatik funktioniert gegen Bots und Menschen, privat und in Ranglistenduellen.
 - **Gegen Ranglisten-Bots gibt es +25 / -18 Rating**. Gegen Menschen mit aktivierter Automatik werden **keine regulären Ratingpunkte** vergeben, auch nicht für den menschlichen Gegner. Eine separate Automatik-Rangliste existiert nicht.
