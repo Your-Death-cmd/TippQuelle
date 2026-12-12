@@ -29,3 +29,8 @@ Die Bots simulieren Tippgeschwindigkeit und kleine Pausen. Die Ranglisten-Bots s
 
 ## Grenzen
 Die ZIP ist ein Hobby-Prototyp. Ranglistenspiele gegen Bots sind nicht gleichwertig mit kompetitiven PvP-Rängen. Es fehlen noch Anti-Cheat, umfassende Rate-Limits, dauerhafte Sessions und robuste Parallelitätskontrolle. Live-Duelle und Sessions gehen bei Server-Neustart verloren. Ein Test gegen deine echte Neon-Datenbank ist hier nicht möglich.
+
+## TippQuelle 2.5: Direkt lostippen und Rangstufen
+- Im Duell erscheint der Tippbereich direkt über den Spieler-Fortschrittskarten. Sobald der Countdown vorbei ist, wird das Eingabefeld automatisch fokussiert, ohne die Seite nach unten zu scrollen. Falls der Fokus verloren geht, werden Buchstaben direkt ins Duellfeld übernommen, solange du nicht gerade im Chat oder einem anderen Eingabefeld schreibst.
+- In der Rangliste sind alle sechs Rating-Bereiche als übersichtliche Karten sichtbar: Bronze 0–1099, Silber 1100–1249, Gold 1250–1449, Platin 1450–1699, Diamant 1700–1999, Champion ab 2000.
+- Die bestehende Neon-Datenbank und die Bot-Ranglistenmodi bleiben erhalten.
