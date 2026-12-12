@@ -25,3 +25,6 @@ Bronze 0–1099, Silber 1100–1249, Gold 1250–1449, Platin 1450–1699, Diama
 
 ## Grenzen
 Dies ist ein Hobby-Prototyp, keine gehärtete öffentliche Wettkampfplattform. Es fehlen unter anderem Anti-Cheat-Schutz für manuelles Tippen, Rate-Limits, Passwort-Reset und dauerhaft gespeicherte Sitzungen. Die Verbindung zu deiner echten Neon-Datenbank muss nach dem Deployment getestet werden.
+
+## Version 2.8.2
+Ranglisten-Bot-Siege: Anfänger +5, Leicht +10, Mittel +25, Schwer +45, Profi +65, Legendär +90 Rating. Niederlage -18. Automatikschalter für shadowslayerx und someone, zufällig 145 bis 155 WPM. Gegen Menschen mit Automatik keine regulären Ratingpunkte.
