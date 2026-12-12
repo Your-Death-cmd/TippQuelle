@@ -28,3 +28,6 @@ Dies ist ein Hobby-Prototyp, keine gehärtete öffentliche Wettkampfplattform. E
 
 ## Version 2.8.2
 Ranglisten-Bot-Siege: Anfänger +5, Leicht +10, Mittel +25, Schwer +45, Profi +65, Legendär +90 Rating. Niederlage -18. Automatikschalter für shadowslayerx und someone, zufällig 145 bis 155 WPM. Gegen Menschen mit Automatik keine regulären Ratingpunkte.
+
+## Version 2.9
+Lektions-Automatik für someone und shadowslayerx (145–155 WPM). Sechs als simuliert gekennzeichnete KI-Demo-Profile mit ungefähr 70 WPM, getrennt von echten Ranglisteneinträgen.
