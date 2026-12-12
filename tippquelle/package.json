@@ -1,1 +1,0 @@
-{"name":"tippquelle","version":"1.0.0","private":true,"description":"10-Finger-Trainer mit XP, Lektionen, Rangliste und Multiplayer","scripts":{"start":"node server.js"},"engines":{"node":">=18"}}
