@@ -1,27 +1,29 @@
-# TippQuelle 2.2 - Neon PostgreSQL Edition
+# TippQuelle 2.3 - Multiplayer Deluxe + Bots
 
-## Einmaliger GitHub-Upload
+## Einmal auf GitHub hochladen
 1. ZIP herunterladen und **entpacken**.
-2. GitHub-Repository `TippQuelle` öffnen: **Add file > Upload files**.
-3. Alle sechs Dateien **gleichzeitig** aus dem entpackten Ordner auswählen: `index.html`, `style.css`, `app.js`, `server.js`, `package.json`, `README.md`.
-4. **Commit changes**. Die gleichnamigen Dateien werden ersetzt.
-5. Render führt bei aktiviertem Auto-Deploy ein neues Deployment aus. Sonst **Manual Deploy > Deploy latest commit**.
-6. In Render **Build Command `npm install`**, **Start Command `npm start`**, Root Directory leer.
-7. In Render > Environment muss die geheime `DATABASE_URL` bereits korrekt gespeichert sein. **Nicht auf GitHub hochladen und niemandem zeigen.**
-8. Render-Logs prüfen: `Neon PostgreSQL aktiviert`. Wenn `Datenbankfehler` erscheint, den Connection String in Render überprüfen.
-9. Zum Prüfen `/api/health` an die Render-Adresse anhängen. Bei erfolgreicher Neon-Verbindung steht `"storage":"postgres"`.
+2. Im GitHub-Repository `TippQuelle` auf **Add file > Upload files** klicken.
+3. Die **6 Dateien gleichzeitig** auswählen und hochladen: `index.html`, `style.css`, `app.js`, `server.js`, `package.json`, `README.md`.
+4. **Commit changes** klicken. Es ist **kein `public`-Ordner** nötig.
+5. Render erstellt bei aktiviertem Auto-Deploy eine neue Version. Sonst **Manual Deploy > Deploy latest commit**.
+6. Build Command: `npm install`; Start Command: `npm start`; Root Directory leer.
+7. `DATABASE_URL` bleibt als geheime Umgebungsvariable in Render gespeichert. Nicht im GitHub-Repository veröffentlichen.
+8. Prüfen: `https://tippquelle.onrender.com/api/health` sollte `"version":"2.3"` und `"storage":"postgres"` zeigen.
 
-## Was dauerhaft gespeichert wird
-Registrierung, Passwort-Hash, XP, Level (aus XP), abgeschlossene Lektionen, Trainingshistorie, Siege, Rangpunkte, Münzen, gekaufte Designs und Freundesliste. Daten liegen in der automatisch angelegten PostgreSQL-Tabelle `tippquelle_users`.
+## Neu in 2.3
+- **Bot-Duelle mit 6 Stufen:** Anfänger (18-30 WPM), Leicht (30-45), Mittel (45-65), Schwer (65-90), Profi (90-120), Legendär (120-155). Der Bot tippt automatisch und hat leichte zufällige Pausen. Werte sind Spielsimulation, keine echte KI.
+- **1v1 Live-Rennen** mit gemeinsamem Text, Countdown, Live-Fortschritt und Lobby-Chat.
+- **Ränge:** Bronze, Silber, Gold, Platin, Diamant, Champion. Rangpunkte steigen/sinken in Ranglistenduellen.
+- **Schnellspiel** sucht einen anderen wartenden Spieler. Noch **keine** automatische Sortierung nach Spielstärke.
+- **Freunde herausfordern** erstellt einen privaten Raumcode, den du deinem Freund schicken kannst.
+- **Duell-Historie** mit Gegner, WPM und Ergebnis.
+- Bestehende Features: 200 Übungen, XP, Münzen, Shop, fünf Farbdesigns, Profile, Freundesliste und Leaderboard.
 
-## Was nicht dauerhaft gespeichert wird
-Aktuelle Logins, laufende Duelle, Matchmaking-Warteschlange und Lobby-Chat bleiben im Arbeitsspeicher. Bei Serverneustart erneut anmelden und neue Räume erstellen.
+## Speicherung
+Die bestehende PostgreSQL-Tabelle `tippquelle_users` wird weiterverwendet. **Deine bisherigen Neon-Konten, Lektionen, Münzen und Designs bleiben erhalten**, sofern `DATABASE_URL` weiterhin auf dieselbe Datenbank zeigt. Neue Felder (`duels`) sind optional und werden beim ersten Duell ergänzt. Laufende Duelle und Sitzungen werden bei Render-Neustarts beendet.
 
-## Wichtig zu alten Konten
-**Alte Konten und Fortschritte aus `users.json` werden nicht automatisch übernommen.** Die neue Datenbank beginnt leer. Wenn dein altes Konto noch im alten Server existiert, musst du vor dem Deployment eine Sicherung/Migration durchführen; dieses Paket enthält keine Migration. Nach einem Neustart verlorene alte Fortschritte lassen sich nicht automatisch wiederherstellen.
+## Einschränkungen
+Diese Version ist ein Hobby-Prototyp, keine vollständig gehärtete öffentliche Plattform. Noch **keine Turnierbäume für 8/16 Spieler**, keine Zuschaueransicht und kein Skill-basiertes Matchmaking. Für faire öffentliche Ranglisten fehlen noch Manipulationsschutz, Rate-Limits und Missbrauchsschutz. Der Bot ist eine simulierte Schreibgeschwindigkeit. Bot-Duelle verändern keine Rangpunkte, aber Siege und Belohnungen.
 
-## Lokal starten
-Node.js 18+ installieren. `npm install` und `npm start`. Ohne `DATABASE_URL` wird ausschließlich zum Test `users-local.json` verwendet. Auf Render ist diese Datei nicht dauerhaft. Für PostgreSQL wird `pg` automatisch durch `npm install` installiert.
-
-## Grenzen
-Dies ist ein Hobby-Prototyp. Noch nicht für eine große öffentliche Plattform gehärtet: Passwort-Reset, E-Mail-Verifizierung, umfassende Rate-Limits, Manipulationsschutz für Tippwerte, Session-Speicherung und automatische Migration fehlen. Die PostgreSQL-Verbindung kann nur nach einem echten Deployment mit deiner Neon-Datenbank geprüft werden.
+## Lokal
+Node.js 18+ installieren, dann `npm install` und `npm start`; Browser: `http://localhost:3000`. Ohne `DATABASE_URL` nutzt der Server eine lokale Testdatei, nicht dauerhaft auf Render.
