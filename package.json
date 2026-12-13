@@ -1,1 +1,13 @@
-{"name":"tippquelle-3-5","version":"3.5.0","scripts":{"start":"node server.js"}}
+{
+  "name": "tippquelle-3-5",
+  "version": "3.7.0",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}
