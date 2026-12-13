@@ -1,1 +1,1 @@
-{"name":"tippquelle","version":"3.2.1","scripts":{"start":"node server.js"},"dependencies":{"pg":"^8.13.1"}}
+{"name":"tippquelle-27","version":"3.3.0","scripts":{"start":"node server.js"},"dependencies":{"pg":"^8.13.1"}}
