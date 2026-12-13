@@ -68,3 +68,15 @@ td,th{padding:9px;text-align:left;border-bottom:1px solid #454362}
   .hero{padding:20px 16px}
   .card{padding:16px}
 }
+
+.confetti{position:fixed;top:-40px;z-index:100;font-size:26px;pointer-events:none;animation:fall 3s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+body[data-design="Ozean"]{background:#061826}body[data-design="Ozean"] button{background:#1677c8}body[data-design="Ozean"] .hero{background:linear-gradient(120deg,#0a2a44,#0f5f7a)}
+body[data-design="Smaragd"]{background:#071a12}body[data-design="Smaragd"] button{background:#15945f}body[data-design="Smaragd"] .hero{background:linear-gradient(120deg,#0b2e1e,#146b45)}
+body[data-design="Gold"]{background:#1c1607}body[data-design="Gold"] button{background:#b8860b}body[data-design="Gold"] .hero{background:linear-gradient(120deg,#33270a,#7a5a12)}
+body[data-design="Neon"]{background:#12061f}body[data-design="Neon"] button{background:#d61c9e}body[data-design="Neon"] .hero{background:linear-gradient(120deg,#2b0a44,#7a0f5f)}
+body[data-design="Inferno"]{background:#1f0a06}body[data-design="Inferno"] button{background:#d94f16}body[data-design="Inferno"] .hero{background:linear-gradient(120deg,#3a1408,#8a2a0c)}
+body[data-design="Ice"]{background:#0a1622}body[data-design="Ice"] button{background:#3d9bc4}body[data-design="Ice"] .hero{background:linear-gradient(120deg,#12304a,#2a6b8a)}
+body[data-design="Sakura"]{background:#1f0f1a}body[data-design="Sakura"] button{background:#d45f96}body[data-design="Sakura"] .hero{background:linear-gradient(120deg,#3a1a2e,#7a3358)}
+body[data-design="Galaxy"]{background:#070818}body[data-design="Galaxy"] button{background:#5a4fd6}body[data-design="Galaxy"] .hero{background:linear-gradient(120deg,#141445,#3d2a7a)}
+body[data-design="Sunset"]{background:#1f100a}body[data-design="Sunset"] button{background:#e06a2c}body[data-design="Sunset"] .hero{background:linear-gradient(120deg,#3d1e0f,#8a4520)}
