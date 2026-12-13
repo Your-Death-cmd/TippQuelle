@@ -1,12 +1,12 @@
-# TippQuelle 3.3 - vollständige Neuimplementierung
+# TippQuelle 3.5
 
-Start: npm install; npm start. Browser: http://localhost:3000.
-Render: Node Web Service, Build npm install, Start npm start.
+Komplettes neues Node.js-Projekt mit 50 Rängen, 100 Erfolgen, 500 nummerierten Übungen, Leveln bis 1000, Tagesbonus, Siegesserie, 16 Bots, KI-Rangliste, Freunden, Design-Shop, VS-Anzeige, Live-Multiplayer und Chat.
 
-Neu: 500 Lektionen, 27 Ränge, 16 Bots, Rangliste mit 6 KI-Bots und täglich erspielten Punkten, Live-Multiplayer, Chat, Fehleranzeige, Fortschrittsbalken, Automatik 1-400 WPM für someone und shadowslayerx.
+## Start
+1. `npm start`
+2. Im Browser `http://localhost:3000` öffnen.
 
-shadowslayerx erhält bei Registrierung bzw. erneuter Anmeldung den höchsten Rang Eclipse Supreme (mindestens 25000 Rating) und alle Designs. Automatik kann links aktiviert werden.
+## Wichtig vor Render-Deployment
+Diese Version verwendet eine eigene JSON-Datenbank `data.json`. Sie ist auf Render ohne persistenten Datenträger nicht dauerhaft. Alte Konten werden nicht automatisch übernommen. Vor einem Deployment unbedingt die bestehende Datenbank sichern. Die Implementierung ist ein eigenständiger Neuaufbau, keine kompatible Migration. Server-Sitzungen und laufende Duelle sind nur im Speicher eines Prozesses. Nicht ohne Sicherheits- und Mehrspieler-Tests produktiv verwenden.
 
-Achtung: Die neue Datenstruktur importiert vorhandene Konten nicht automatisch. Unbedingt vorher ein Backup der alten Datenbank anlegen. Ohne DATABASE_URL werden Daten nur lokal in data.json gespeichert; auf Render ist dies nicht dauerhaft. Mit DATABASE_URL wird PostgreSQL genutzt.
-
-Die 500 Lektionen sind nummerierte Übungen mit einer wiederverwendeten Textvorlage, keine 500 individuell geschriebenen Lehrtexte. Diese Version enthält kein Freunde-Modul. Keine Sicherheits-, Last- oder vollständigen Browsertests durchgeführt.
+Die 500 Lektionen sind nummerierte Übungen mit derselben Textvorlage, keine 500 verschiedenen Unterrichtseinheiten. Die 100 Erfolge sind vier Typen mit je 25 Stufen. Belohnungen werden beim Erreichen automatisch vergeben. Der Spezialname shadowslayerx bekommt nach Registrierung oder Login den höchsten Rang und alle Designs. Automatik 1-400 WPM für shadowslayerx und someone; Menschenduelle mit Automatik zählen nicht fürs Rating. Die sechs benannten KI-Bots erhalten bei einer Niederlage eines Spielers genau dessen verlorenes Rating.
