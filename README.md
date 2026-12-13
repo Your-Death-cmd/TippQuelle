@@ -26,3 +26,8 @@ Die Warteschlange zeigt jetzt ausdrücklich Gegnersuche statt Countdown. Ein Cou
 
 ## Automatik immer sichtbar
 Für shadowslayerx und someone erscheint in der linken Seitenleiste dauerhaft der Ein/Aus-Schalter. Einstellung bleibt während der Browsersitzung gespeichert und wird bei neuen Bot- und Duellräumen aktiviert. Bei anderen Spielern wird aktive Automatik im Duell gekennzeichnet.
+
+## Automatik und Rating
+Bei Mensch-gegen-Mensch-Duellen gilt: Wenn irgendein Spieler zu irgendeinem Zeitpunkt Automatik aktiviert, bleibt das gesamte Duell ungewertet, auch nach Deaktivierung. Es gibt kein separates Auto-Rating. Bei Bot-Duellen gelten weiterhin die Bot-Ratingpunkte.
+
+Finale Regel: Automatik bleibt für shadowslayerx und someone verfügbar. Bot-Duelle vergeben Rating auch bei Automatik. Sobald in einem Mensch-gegen-Mensch-Duell Automatik aktiviert wird, wird das gesamte Duell ungewertet, selbst wenn sie danach ausgeschaltet wird.
