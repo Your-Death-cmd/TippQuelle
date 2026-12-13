@@ -20,3 +20,6 @@ Ozean 100, Smaragd 150, Gold 250, Neon 400, Champion 600, Galaxy 300, Inferno 35
 
 ## Version 3.3
 Für someone und shadowslayerx: Im Profil WPM zwischen 1 und 250 speichern. Der Wert steuert die Duell-Automatik und die Lektions-Automatik. Gegen Menschen mit Automatik keine Ratingpunkte.
+
+## Countdown-Fix
+Die Warteschlange zeigt jetzt ausdrücklich Gegnersuche statt Countdown. Ein Countdown beginnt erst nach Verbindung zweier echter Spieler und aktualisiert sich auch ohne neue Server-Nachrichten. Für den Test zwei getrennte Konten in zwei Browserfenstern verwenden.
