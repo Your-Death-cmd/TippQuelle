@@ -80,3 +80,13 @@ body[data-design="Ice"]{background:#0a1622}body[data-design="Ice"] button{backgr
 body[data-design="Sakura"]{background:#1f0f1a}body[data-design="Sakura"] button{background:#d45f96}body[data-design="Sakura"] .hero{background:linear-gradient(120deg,#3a1a2e,#7a3358)}
 body[data-design="Galaxy"]{background:#070818}body[data-design="Galaxy"] button{background:#5a4fd6}body[data-design="Galaxy"] .hero{background:linear-gradient(120deg,#141445,#3d2a7a)}
 body[data-design="Sunset"]{background:#1f100a}body[data-design="Sunset"] button{background:#e06a2c}body[data-design="Sunset"] .hero{background:linear-gradient(120deg,#3d1e0f,#8a4520)}
+
+.navGroup{margin:16px 4px 4px;color:#a7b7f8;font-size:13px;font-weight:800;letter-spacing:1px}
+nav button.active{background:#8f60ef;color:#fff}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:200;background:#2a2145;color:#fff;border:1px solid #ad78ff;padding:14px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center}
+body.light{background:#f4f1ff;color:#221a3d}
+body.light aside{background:#e7defc}
+body.light .card,body.light .hero{background:#fff;border-color:#c9b8f5;color:#221a3d}
+body.light header{background:rgba(244,241,255,.94)}
+body.light input,body.light select{background:#fff;color:#221a3d}
+@media(max-width:750px){.navGroup{display:none}}
