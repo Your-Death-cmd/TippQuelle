@@ -14,3 +14,9 @@ Private Raumcodes, zwei menschliche Spieler und Live-Chat über Server-Sent Even
 
 ## 3.2
 Öffentliche Gegnersuche, gewertete Mensch-gegen-Mensch-Duelle, Freundesanfragen und Textlänge Kurz/Mittel/Lang. Matchmaking nur innerhalb eines laufenden Serverprozesses. Keine Ratingpunkte bei Menschenduellen mit Automatik.
+
+## Verbindliche Shoppreise (Münzen)
+Ozean 100, Smaragd 150, Gold 250, Neon 400, Champion 600, Galaxy 300, Inferno 350, Ice 250, Sakura 275, Cyber 450, Midnight 325, Crystal 500, Sunset 225.
+
+## Version 3.3
+Für someone und shadowslayerx: Im Profil WPM zwischen 1 und 250 speichern. Der Wert steuert die Duell-Automatik und die Lektions-Automatik. Gegen Menschen mit Automatik keine Ratingpunkte.
