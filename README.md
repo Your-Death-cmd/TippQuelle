@@ -23,3 +23,6 @@ Für someone und shadowslayerx: Im Profil WPM zwischen 1 und 250 speichern. Der 
 
 ## Countdown-Fix
 Die Warteschlange zeigt jetzt ausdrücklich Gegnersuche statt Countdown. Ein Countdown beginnt erst nach Verbindung zweier echter Spieler und aktualisiert sich auch ohne neue Server-Nachrichten. Für den Test zwei getrennte Konten in zwei Browserfenstern verwenden.
+
+## Automatik immer sichtbar
+Für shadowslayerx und someone erscheint in der linken Seitenleiste dauerhaft der Ein/Aus-Schalter. Einstellung bleibt während der Browsersitzung gespeichert und wird bei neuen Bot- und Duellräumen aktiviert. Bei anderen Spielern wird aktive Automatik im Duell gekennzeichnet.
