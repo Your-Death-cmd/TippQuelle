@@ -31,3 +31,6 @@ Für shadowslayerx und someone erscheint in der linken Seitenleiste dauerhaft de
 Bei Mensch-gegen-Mensch-Duellen gilt: Wenn irgendein Spieler zu irgendeinem Zeitpunkt Automatik aktiviert, bleibt das gesamte Duell ungewertet, auch nach Deaktivierung. Es gibt kein separates Auto-Rating. Bei Bot-Duellen gelten weiterhin die Bot-Ratingpunkte.
 
 Finale Regel: Automatik bleibt für shadowslayerx und someone verfügbar. Bot-Duelle vergeben Rating auch bei Automatik. Sobald in einem Mensch-gegen-Mensch-Duell Automatik aktiviert wird, wird das gesamte Duell ungewertet, selbst wenn sie danach ausgeschaltet wird.
+
+## 17 Ränge
+Nach Champion (3000) folgen Meister 3500, Großmeister 4000, Elite 4500, Titan 5000, Mythic 5500, Immortal 6000, Eternal 7000, Ultimate Legend 8000. WPM-Richtwerte: 165, 180, 195, 210, 225, 240, 260, 300.
