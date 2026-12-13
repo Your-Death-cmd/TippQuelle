@@ -34,3 +34,5 @@ Finale Regel: Automatik bleibt für shadowslayerx und someone verfügbar. Bot-Du
 
 ## 17 Ränge
 Nach Champion (3000) folgen Meister 3500, Großmeister 4000, Elite 4500, Titan 5000, Mythic 5500, Immortal 6000, Eternal 7000, Ultimate Legend 8000. WPM-Richtwerte: 165, 180, 195, 210, 225, 240, 260, 300.
+
+Zusatzbots: Hyper 180 WPM (+110), Ultra 220 (+135), Blitz 280 (+165), Unbesiegbar 350 (+200). Benutzerdefinierte Automatik 1–400 WPM für someone und shadowslayerx.
