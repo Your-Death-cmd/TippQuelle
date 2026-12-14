@@ -97,3 +97,14 @@ body.light input,body.light select{background:#fff;color:#221a3d}
 .guestCard{background:#fff;color:#1b1e33;border-radius:18px;padding:24px;box-shadow:0 8px 28px rgba(30,40,90,.10);text-align:left}
 .guestCard h2{margin:0 0 10px;font-size:24px;font-weight:500}
 .guestCard p{color:#444a6e;line-height:1.55}
+.rankUp{position:fixed;inset:0;background:rgba(10,8,35,.88);display:flex;align-items:center;justify-content:center;z-index:9999;animation:rankFade .4s}
+.rankUpBox{text-align:center;color:#fff;padding:30px;position:relative}
+.rankUpBox .rays{position:absolute;inset:-120px;background:repeating-conic-gradient(from 0deg,rgba(255,215,0,.18) 0 10deg,transparent 10deg 24deg);border-radius:50%;animation:rankSpin 9s linear infinite}
+.rankUpBox .trophy{font-size:110px;animation:rankBounce 1s ease infinite alternate;position:relative}
+.rankUpBox h1{font-size:clamp(34px,7vw,56px);margin:8px 0;animation:rankZoom .7s cubic-bezier(.2,1.6,.4,1);position:relative}
+.rankUpBox .newRank{font-size:clamp(28px,6vw,44px);font-weight:800;background:linear-gradient(90deg,#ffd700,#ff8c00,#ffd700);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rankZoom .9s .2s cubic-bezier(.2,1.6,.4,1) both;position:relative}
+.rankUpBox button{margin-top:22px;font-size:20px;padding:14px 34px;position:relative}
+@keyframes rankFade{from{opacity:0}}
+@keyframes rankSpin{to{transform:rotate(360deg)}}
+@keyframes rankBounce{from{transform:translateY(0) scale(1)}to{transform:translateY(-18px) scale(1.08)}}
+@keyframes rankZoom{from{transform:scale(.2);opacity:0}}
