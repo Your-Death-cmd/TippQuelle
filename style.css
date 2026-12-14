@@ -117,3 +117,16 @@ body.light input,body.light select{background:#fff;color:#221a3d}
 body.goldEdge{box-shadow:inset 0 0 0 6px #ffd700,inset 0 0 60px rgba(255,190,0,.55)}
 @keyframes pulseEdge{0%,100%{box-shadow:inset 0 0 0 4px rgba(255,80,80,.4)}50%{box-shadow:inset 0 0 0 10px rgba(255,80,80,.95),inset 0 0 70px rgba(255,80,80,.5)}}
 body.finaleEdge{animation:pulseEdge .7s infinite}
+body[data-design="Ozean"] .card{background:#0a2a44;border-color:#1677c8}
+body[data-design="Smaragd"] .card{background:#0b2e1e;border-color:#15945f}
+body[data-design="Gold"] .card{background:#33270a;border-color:#b8860b}
+body[data-design="Neon"] .card{background:#2b0a44;border-color:#d61c9e}
+body[data-design="Inferno"] .card{background:#3a1408;border-color:#d94f16}
+body[data-design="Ice"] .card{background:#12304a;border-color:#3d9bc4}
+body[data-design="Sakura"] .card{background:#33182a;border-color:#d45f96}
+body[data-design="Galaxy"] .card{background:#160b33;border-color:#7b5cff}
+body[data-design="Sunset"] .card{background:#331a0a;border-color:#ff7b39}
+body[data-design="Cyber"] .card{background:#06231f;border-color:#00d9a5}
+body[data-design="Midnight"] .card{background:#0a0f2a;border-color:#3b4a8f}
+body[data-design="Crystal"] .card{background:#102a33;border-color:#5fd4e6}
+body[data-design="Champion"] .card{background:#2a2103;border-color:#ffd93b}
