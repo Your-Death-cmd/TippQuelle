@@ -108,3 +108,12 @@ body.light input,body.light select{background:#fff;color:#221a3d}
 @keyframes rankSpin{to{transform:rotate(360deg)}}
 @keyframes rankBounce{from{transform:translateY(0) scale(1)}to{transform:translateY(-18px) scale(1.08)}}
 @keyframes rankZoom{from{transform:scale(.2);opacity:0}}
+.celebrate{position:fixed;inset:0;background:rgba(10,8,35,.85);display:flex;align-items:center;justify-content:center;z-index:9998;animation:rankFade .35s}
+.celebrateBox{text-align:center;color:#fff;padding:28px}
+.celebrateBox .big{font-size:clamp(38px,8vw,64px);font-weight:900;animation:rankZoom .7s cubic-bezier(.2,1.6,.4,1)}
+.celebrateBox .fire{color:#ffb347;text-shadow:0 0 24px #ff6600,0 0 48px #ff3300}
+.celebrateBox .gold{color:#ffd700;text-shadow:0 0 24px #ffaa00}
+.celebrateBox button{margin-top:20px;font-size:19px;padding:13px 32px}
+body.goldEdge{box-shadow:inset 0 0 0 6px #ffd700,inset 0 0 60px rgba(255,190,0,.55)}
+@keyframes pulseEdge{0%,100%{box-shadow:inset 0 0 0 4px rgba(255,80,80,.4)}50%{box-shadow:inset 0 0 0 10px rgba(255,80,80,.95),inset 0 0 70px rgba(255,80,80,.5)}}
+body.finaleEdge{animation:pulseEdge .7s infinite}
