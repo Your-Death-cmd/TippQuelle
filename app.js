@@ -77,3 +77,51 @@ $('#duelLink').onclick=async()=>{const url='https://tippquelle.onrender.com/';if
 window.startBR=()=>{let players=['Du','MikaKeys_AI','LenaType_AI','NoahWrites_AI','Emilia70_AI','BenKeyboard_AI','SophieSpeed_AI','MaxTurbo_AI','AnnaFast_AI','TimBlitz_AI'];const speeds={Du:(eligible()&&autoOn)?(me.autoWpm||60):45};players.slice(1).forEach(p=>speeds[p]=25+Math.random()*70);let round=1;const outEl=$('#brOut');outEl.innerHTML='💀 Battle Royale läuft …<br>Du gegen 9 KIs!';const iv=setInterval(()=>{if(players.length<=1){clearInterval(iv);outEl.innerHTML+='<br><b>🏆 Sieger: '+players[0]+'</b>';if(players[0]==='Du')confetti();return}const loser=[...players].sort((a,b)=>speeds[a]-speeds[b])[0];players=players.filter(p=>p!==loser);outEl.innerHTML+='<br>Runde '+round+': '+loser+' ('+Math.round(speeds[loser])+' WPM) fliegt raus';round++},700)}
 }
 async function boot(){config=await api('/api/config');if(token)try{me=await api('/api/me')}catch{token=''}go('home')}boot();
+
+/* Sprachumschalter DE/EN: übersetzt Menü, Startseite, Fußzeile und viele Knöpfe/Überschriften.
+   Tipp-Texte (.type) bleiben absichtlich unverändert. */
+(function(){
+const dict={
+'🏠 Übersicht':'🏠 Overview','⌨ 500 Lektionen':'⌨ 500 Lessons','⚡ Duelle & Bots':'⚡ Duels & Bots','🌍 Multiplayer':'🌍 Multiplayer','🏆 Rangliste':'🏆 Leaderboard','🏅 Turnier':'🏅 Tournament','🌟 Tages-Challenge':'🌟 Daily Challenge','🛡 Clans':'🛡 Clans','🏆 Saison':'🏆 Season','✍️ Eigene Texte':'✍️ Your Texts','🎁 Glücksrad':'🎁 Wheel of Fortune','📈 Statistik':'📈 Statistics','⏱ 60-Sekunden-Sprint':'⏱ 60-Second Sprint','👑 Admin':'👑 Admin','📜 Quests':'📜 Quests','⚡ Reaktionsspiel':'⚡ Reaction Game','🏷 Titel':'🏷 Titles','💬 Globaler Chat':'💬 Global Chat','🌧 Wörter-Regen':'🌧 Word Rain','👹 Boss-Kampf':'👹 Boss Fight','🧠 Gedächtnis-Spiel':'🧠 Memory Game','👥 Freunde':'👥 Friends','🎯 100 Erfolge':'🎯 100 Achievements','🎨 Avatar':'🎨 Avatar','👤 Profil':'👤 Profile','🚀 Neue Modi':'🚀 New Modes','🤖 Üben mit KI-Lehrer':'🤖 Practice with AI Teacher','🏟 KI-Tipp-Liga':'🏟 AI Typing League','👑 Champions Update':'👑 Champions Update','👥 Freunde-Team 2 gegen 2':'👥 Friends Team 2 vs 2','🏃 Tipp-Marathon':'🏃 Typing Marathon','🧩 Tipp-Puzzle':'🧩 Typing Puzzle',
+'Gast':'Guest','Verbessere deine Tippgeschwindigkeit mit unseren kostenlosen Tipp-Spielen':'Improve your typing speed with our free typing games',
+'Wenn du deine Tippgeschwindigkeit testen möchtest, probiere unseren kostenlosen WPM-Test aus. Du kannst sofort sehen, wie schnell du tippst, und dein Ergebnis mit Freunden vergleichen.':'If you want to test your typing speed, try our free WPM test. You can instantly see how fast you type and compare your result with friends.',
+'Kostenlos Konto erstellen':'Create free account','Anmelden':'Log in','Registrieren':'Sign up','Abmelden':'Log out',
+'🎯 Tipptest':'🎯 Typing Test','30-Sekunden-WPM-Test ohne Konto, mit Bestleistung und letzten Ergebnissen.':'30-second WPM test without an account, with your best score and recent results.',
+'🏆 Wettbewerb':'🏆 Competition','Tritt in der Wochen-Challenge und in Turnieren gegen andere Tipper an.':'Compete against other typists in the weekly challenge and tournaments.',
+'👥 Mehrspieler':'👥 Multiplayer','Spiele live Tipp-Duelle gegen Bots und echte Spieler, steige in 50 Rängen auf.':'Play live typing duels against bots and real players, climb through 50 ranks.',
+'⏱ WPM-Test (30 Sekunden, ohne Konto)':'⏱ WPM Test (30 seconds, no account)','Hier tippen …':'Type here …','Tippe den Text ab. Die Zeit startet beim ersten Buchstaben.':'Type the text. The timer starts at the first letter.','Neuer Text':'New text','🖼 Rekord-Bild teilen':'🖼 Share record image',
+'⚔ Gast-Duell gegen Bot (ohne Konto)':'⚔ Guest duel against a bot (no account)','Bot wählen:':'Choose bot:','Leicht · 30 WPM':'Easy · 30 WPM','Mittel · 45 WPM':'Medium · 45 WPM','Schwer · 70 WPM':'Hard · 70 WPM','Bot-Fortschritt':'Bot progress','Neues Gast-Duell':'New guest duel',
+'🌟 Tägliche WPM-Challenge':'🌟 Daily WPM Challenge','Heute für alle derselbe Text. Schaffst du deinen Rekord?':'The same text for everyone today. Can you beat your record?',
+'🏆 Wochen-Challenge: Schaffst du 100 WPM?':'🏆 Weekly Challenge: Can you reach 100 WPM?','Dein Name für die Bestenliste':'Your name for the leaderboard','Ergebnis eintragen':'Submit result','Bestenliste dieser Woche':'Leaderboard this week','Lädt …':'Loading …','⏳ Lädt …':'⏳ Loading …',
+'🏅 Nächstes Wochenturnier':'🏅 Next weekly tournament','Konto erstellen und mitspielen':'Create account and play',
+'❓ Häufige Fragen':'❓ Frequently Asked Questions','Ist TippQuelle kostenlos?':'Is TippQuelle free?','Ja, TippQuelle ist komplett kostenlos. Du brauchst kein Geld und keine Kreditkarte.':'Yes, TippQuelle is completely free. You need no money and no credit card.',
+'Brauche ich ein Konto?':'Do I need an account?','Nein. WPM-Test, Gast-Duell und Challenges gehen ohne Konto. Mit kostenlosem Konto speicherst du Rating, Level und Erfolge.':'No. The WPM test, guest duel and challenges work without an account. With a free account you save your rating, level and achievements.',
+'Wie werde ich schneller beim Tippen?':'How do I type faster?','Übe jeden Tag etwa 10 Minuten: erst die 500 Lektionen, dann Duelle gegen Bots und Freunde.':'Practice about 10 minutes a day: first the 500 lessons, then duels against bots and friends.',
+'Was sehen andere Spieler von mir?':'What do other players see about me?','Nur deinen Spielernamen und deine Statistiken im Spiel, zum Beispiel Rating, Level, XP, Titel und Siegesserie in der Rangliste.':'Only your player name and your in-game statistics, for example rating, level, XP, title and win streak in the leaderboard.',
+'Das kostenlose Tipp-Spiel für alle: schneller tippen lernen mit Duellen, Rängen, Bots und Turnieren – weltweit im Browser.':'The free typing game for everyone: learn to type faster with duels, ranks, bots and tournaments – worldwide in your browser.',
+'Navigation':'Navigation','Übersicht':'Overview','Profil':'Profile','WPM-Test':'WPM Test','Tipp-Spiel':'Typing Game','Spielen & Üben':'Play & Practice','10-Finger-Schreiben':'Touch Typing','Schreibtrainer':'Typing Trainer','Tastatur üben':'Keyboard Practice','Tippen lernen für Kinder':'Typing for Kids','Kontakt':'Contact','Von Vincent gemacht ✨':'Made by Vincent ✨','Datenschutzerklärung':'Privacy Policy','Impressum':'Legal Notice',
+'Spielen':'Play','Starten':'Start','Weiter':'Continue','Zurück':'Back','Speichern':'Save','Löschen':'Delete','Kaufen':'Buy','Suchen':'Search','Senden':'Send','Schließen':'Close','Abbrechen':'Cancel','Erstellen':'Create','Beitreten':'Join','Herausfordern':'Challenge','Üben':'Practice','Level':'Level','Münzen':'Coins','Siegesserie':'Win streak','Erfolge':'Achievements','Freunde':'Friends','Einstellungen':'Settings','Design':'Design','Shop':'Shop','Titel':'Titles','Statistik':'Statistics','Rangliste':'Leaderboard','Turnier':'Tournament','Saison':'Season','Quests':'Quests','Chat':'Chat','Benutzername':'Username','Passwort':'Password','Spielername':'Player name','Dein Name':'Your name','Raumcode':'Room code','Ergebnis':'Result','Genauigkeit':'Accuracy','Fehler':'Mistakes','Zeit':'Time','Punkte':'Points','Gewonnen':'Won','Verloren':'Lost','Unentschieden':'Draw','Revanche':'Rematch','Neues Spiel':'New game','KI-Lehrer':'AI Teacher','🤖 KI-Lehrer':'🤖 AI Teacher'
+};
+let lang=localStorage.getItem('tqLang')||'de';
+function tr(node){
+ if(lang!=='en')return;
+ const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+ const texts=[];while(walker.nextNode())texts.push(walker.currentNode);
+ for(const t of texts){
+   if(t.parentElement&&t.parentElement.closest('.type,script,style'))continue;
+   const key=t.nodeValue.trim();
+   if(dict[key])t.nodeValue=t.nodeValue.replace(key,dict[key]);
+ }
+ node.querySelectorAll&&node.querySelectorAll('[placeholder]').forEach(el=>{const k=el.getAttribute('placeholder').trim();if(dict[k])el.setAttribute('placeholder',dict[k])});
+}
+function apply(){
+ document.documentElement.lang=lang;
+ const b=document.getElementById('langSwitch');
+ if(b)b.textContent=lang==='en'?'🌐 EN | DE':'🌐 DE | EN';
+ if(lang==='en')tr(document.body);
+}
+const btn=document.getElementById('langSwitch');
+if(btn)btn.onclick=()=>{lang=lang==='en'?'de':'en';localStorage.setItem('tqLang',lang);if(lang==='de')location.reload();else apply()};
+new MutationObserver(muts=>{if(lang!=='en')return;for(const m of muts)for(const n of m.addedNodes)if(n.nodeType===1)tr(n)}).observe(document.body,{childList:true,subtree:true});
+apply();
+})();
