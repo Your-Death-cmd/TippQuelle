@@ -110,7 +110,7 @@ function tr(node){
  for(const t of texts){
    if(t.parentElement&&t.parentElement.closest('.type,script,style'))continue;
    const key=t.nodeValue.trim();
-   if(dict[key])t.nodeValue=t.nodeValue.replace(key,dict[key]);
+   if(dict[key])t.nodeValue=t.nodeValue.replace(key,dict[key]);else if(key.includes('Deine Bestleistung'))t.nodeValue=t.nodeValue.replace('Deine Bestleistung','Your best score');else if(key==='Gast')t.nodeValue=t.nodeValue.replace('Gast','Guest');
  }
  node.querySelectorAll&&node.querySelectorAll('[placeholder]').forEach(el=>{const k=el.getAttribute('placeholder').trim();if(dict[k])el.setAttribute('placeholder',dict[k])});
 }
@@ -122,6 +122,6 @@ function apply(){
 }
 const btn=document.getElementById('langSwitch');
 if(btn)btn.onclick=()=>{lang=lang==='en'?'de':'en';localStorage.setItem('tqLang',lang);if(lang==='de')location.reload();else apply()};
-new MutationObserver(muts=>{if(lang!=='en')return;for(const m of muts)for(const n of m.addedNodes)if(n.nodeType===1)tr(n)}).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(muts=>{if(lang!=='en')return;for(const m of muts){if(m.type==='characterData'&&m.target.parentElement)tr(m.target.parentElement);for(const n of m.addedNodes)if(n.nodeType===1)tr(n)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 apply();
 })();
