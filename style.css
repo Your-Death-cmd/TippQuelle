@@ -130,3 +130,5 @@ body[data-design="Cyber"] .card{background:#06231f;border-color:#00d9a5}
 body[data-design="Midnight"] .card{background:#0a0f2a;border-color:#3b4a8f}
 body[data-design="Crystal"] .card{background:#102a33;border-color:#5fd4e6}
 body[data-design="Champion"] .card{background:#2a2103;border-color:#ffd93b}
+footer{margin-top:40px}
+.card{border-radius:16px}
