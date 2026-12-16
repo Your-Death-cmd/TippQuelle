@@ -132,3 +132,5 @@ body[data-design="Crystal"] .card{background:#102a33;border-color:#5fd4e6}
 body[data-design="Champion"] .card{background:#2a2103;border-color:#ffd93b}
 footer{margin-top:40px}
 .card{border-radius:16px}
+.guestHero{max-width:900px;margin:auto}
+.guestHero h1{font-size:42px;line-height:1.2}
