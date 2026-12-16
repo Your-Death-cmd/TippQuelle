@@ -130,7 +130,27 @@ body[data-design="Cyber"] .card{background:#06231f;border-color:#00d9a5}
 body[data-design="Midnight"] .card{background:#0a0f2a;border-color:#3b4a8f}
 body[data-design="Crystal"] .card{background:#102a33;border-color:#5fd4e6}
 body[data-design="Champion"] .card{background:#2a2103;border-color:#ffd93b}
-footer{margin-top:40px}
-.card{border-radius:16px}
-.guestHero{max-width:900px;margin:auto}
-.guestHero h1{font-size:42px;line-height:1.2}
+
+/* Fußzeile ganz unten in der Hauptspalte (wie Anton.Code, mit TippQuelle-Infos) */
+main{display:flex;flex-direction:column;min-height:100vh}
+#app{width:100%;flex:1}
+.guestHero{width:100%}
+.siteFooter{margin-top:48px;background:linear-gradient(135deg,#1d0b3d,#0d0620 60%,#070313);color:#e9e4ff;border-top:1px solid #3a2a66;padding:44px 40px 0}
+.footerGrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;max-width:1200px;margin:0 auto}
+.footerLogo{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:800;color:#fff}
+.footerLogo b{color:#ad78ff}
+.footerBrand p{color:#c9c2e8;line-height:1.6;max-width:340px}
+.footerSocial{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid #6b5aa8;border-radius:50%;color:#fff;text-decoration:none;font-size:20px}
+.footerSocial:hover{background:#8f60ef}
+.siteFooter h4{color:#ffd23f;margin:6px 0 16px;font-size:18px}
+.siteFooter .footerGrid a{display:block;color:#e9e4ff;text-decoration:none;margin:10px 0}
+.siteFooter .footerGrid a:hover{color:#ffd23f}
+.siteFooter .footerGrid p{color:#c9c2e8;line-height:1.6}
+.footerBottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1200px;margin:36px auto 0;padding:20px 0;border-top:1px solid #3a2a66;color:#a99fd1}
+.footerBottom a{color:#e9e4ff;text-decoration:none}
+.footerBottom a:hover{color:#ffd23f}
+.faq details{background:#1d223a;border:1px solid #454263;border-radius:14px;padding:16px 18px;margin:10px 0}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{color:#b9c0d9;line-height:1.6}
+@media(max-width:900px){.footerGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.footerGrid{grid-template-columns:1fr}.siteFooter{padding:32px 20px 0}.guestHero{padding:36px 18px}.guestHero h1{font-size:32px}}
