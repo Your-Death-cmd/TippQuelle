@@ -76,7 +76,7 @@ $('#inviteBtn').onclick=async()=>{const url='https://tippquelle.onrender.com/?re
 $('#duelLink').onclick=async()=>{const url='https://tippquelle.onrender.com/';if(navigator.share)await navigator.share({title:'TippQuelle Duell',text:'Fordere mich bei TippQuelle heraus!',url}).catch(()=>{});else alert(url)};
 window.startBR=()=>{let players=['Du','MikaKeys_AI','LenaType_AI','NoahWrites_AI','Emilia70_AI','BenKeyboard_AI','SophieSpeed_AI','MaxTurbo_AI','AnnaFast_AI','TimBlitz_AI'];const speeds={Du:(eligible()&&autoOn)?(me.autoWpm||60):45};players.slice(1).forEach(p=>speeds[p]=25+Math.random()*70);let round=1;const outEl=$('#brOut');outEl.innerHTML='💀 Battle Royale läuft …<br>Du gegen 9 KIs!';const iv=setInterval(()=>{if(players.length<=1){clearInterval(iv);outEl.innerHTML+='<br><b>🏆 Sieger: '+players[0]+'</b>';if(players[0]==='Du')confetti();return}const loser=[...players].sort((a,b)=>speeds[a]-speeds[b])[0];players=players.filter(p=>p!==loser);outEl.innerHTML+='<br>Runde '+round+': '+loser+' ('+Math.round(speeds[loser])+' WPM) fliegt raus';round++},700)}
 }
-async function boot(){config=await api('/api/config');if(token)try{me=await api('/api/me')}catch{token=''}go('home')}boot();
+async function boot(){try{config=await Promise.race([api('/api/config'),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),4000))])}catch{config={names:[],thresholds:[0],ai:[],bots:{}}}if(token)try{me=await api('/api/me')}catch{token=''}go('home')}boot();
 
 /* Sprachumschalter DE/EN: übersetzt Menü, Startseite, Fußzeile und viele Knöpfe/Überschriften.
    Tipp-Texte (.type) bleiben absichtlich unverändert. */
